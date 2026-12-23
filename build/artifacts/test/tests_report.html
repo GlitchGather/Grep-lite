@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta http-equiv="X-UA-Compatible" content="ie=edge">
+<title>Ceedling Test Suite: Example Project</title>
+<style>
+
+/* Global baseline: sans-serif font, border-box sizing, and a slight
+   letter-spacing throughout for improved legibility. */
+* { font-family: sans-serif; box-sizing: border-box; letter-spacing: 0.03em; }
+
+/* Base table layout shared by all four tables (summary, failed,
+   ignored, success). border-radius + overflow:hidden clips the corners
+   of the colored header row. */
+table {
+  border-collapse: collapse;
+  width: 99%;
+  margin: 0 0 25px 7px;
+  font-size: 0.9em;
+  min-width: 400px;
+  border-radius: 5px 5px 0 0;
+  overflow: hidden;
+  box-shadow: 0 0 22px rgba(0, 0, 0, 0.2);
+}
+
+/* --- Summary table ------------------------------------------------- */
+
+/* Override the full-width default; summary is a compact info block. */
+table.summary { width: auto; min-width: 200px; }
+
+/* Right-align and bold the numeric count values (second column). */
+table.summary td:nth-child(2) { text-align: right; font-weight: bold; }
+
+/* Tighter vertical padding for summary body rows than the global default. */
+table.summary tbody td { padding: 4px 15px; }
+
+/* Extra top padding on the first body row to separate it from the header bar. */
+table.summary tbody tr:first-child td { padding-top: 10px; }
+
+/* Ring chart cell: vertically centered, horizontally centered SVG. */
+table.summary td.chart-cell { vertical-align: middle; text-align: center; }
+
+/* Pass-percentage cell to the right of the ring chart. */
+table.summary td.pct-cell { vertical-align: middle; text-align: center; padding: 8px 20px; }
+
+/* "Passing" label above the large percentage number. */
+table.summary .pct-label { font-size: 1.0em; color: #777777; }
+
+/* Large, bold pass percentage. */
+table.summary .pct-value { font-size: 2.4em; font-weight: bold; color: #333333; line-height: 1.1; }
+
+/* Timestamp footer row: small, muted, centered across all columns. */
+table.summary td.datetime-row { font-size: 0.9em; color: #777777; text-align: center; padding: 8px 15px; }
+
+/* --- Table title rows ---------------------------------------------- */
+
+/* All <thead> rows: white text, left-aligned, bold. Individual table
+   classes below apply traffic-light background colors. */
+thead tr { color: #ffffff; text-align: left; font-weight: bold; }
+
+/* Traffic-light title colors. :first-child targets only the title row
+   so that any secondary header rows are not colored. */
+table.summary thead tr:first-child { background-color: #555555; }
+table.failed  thead tr:first-child { background-color: #c0392b; }
+table.success thead tr:first-child { background-color: #27ae60; }
+table.ignored thead tr:first-child { background-color: #e67e22; }
+
+/* Bottom accent line matching each table's header color. border-bottom is
+   defeated by border-collapse:collapse, so box-shadow is used instead. */
+table.summary { box-shadow: 0 0 22px rgba(0,0,0,0.2), 0 2px 0 0 #555555; }
+table.failed  { box-shadow: 0 0 22px rgba(0,0,0,0.2), 0 2px 0 0 #c0392b; }
+table.success { box-shadow: 0 0 22px rgba(0,0,0,0.2), 0 2px 0 0 #27ae60; }
+table.ignored { box-shadow: 0 0 22px rgba(0,0,0,0.2), 0 2px 0 0 #e67e22; }
+
+/* --- Cell padding defaults ----------------------------------------- */
+
+/* Default padding for all th and td cells. */
+table th, td { padding: 12px 15px; }
+
+/* The count <th> in each category table title row is intentionally empty.
+   Zeroing its padding collapses it so the title text starts flush with
+   the table's left edge rather than indented by the count column. */
+thead tr th.col-count { padding: 0; }
+
+/* --- File-group tbody rows ----------------------------------------- */
+
+/* Zebra-stripe alternating rows within each per-file <tbody> group.
+   nth-child resets per <tbody>, so striping restarts for each file. */
+tbody.file-group tr:nth-child(odd)  { background-color: #ffffff; }
+tbody.file-group tr:nth-child(even) { background-color: #f3f3f3; }
+
+/* Filepath header row for each file group: medium gray, darker than the
+   zebra stripe, visually separating one file's tests from the next. */
+table.failed  tbody.file-group tr.filepath-row { background-color: #d8d8d8; color: #333333; }
+table.success tbody.file-group tr.filepath-row { background-color: #d8d8d8; color: #333333; }
+table.ignored tbody.file-group tr.filepath-row { background-color: #d8d8d8; color: #333333; }
+
+/* Extra tracking on the italic filepath text. Targeting <i> directly
+   is required because the global * rule sets letter-spacing on every
+   element, which would otherwise override an inherited value from <td>. */
+tbody.file-group tr.filepath-row i { letter-spacing: 0.07em; }
+
+/* Left-align all data cells (overrides browser default center for <td>
+   in some contexts). */
+tbody.file-group td { text-align: left; }
+
+/* --- Column utility classes ---------------------------------------- */
+
+/* Shrink a column to fit its content width with no line-wrapping.
+   Used for the test case name column so the message column gets the
+   remaining table width. */
+.col-shrink { width: 1%; white-space: nowrap; }
+
+/* Fixed-width count column sized for up to 4 digits. A more specific
+   descendant rule below enforces right-alignment for data cells only,
+   since tbody.file-group td overrides class-level text-align. */
+.col-count  { width: 4em; white-space: nowrap; }
+tbody.file-group td.col-count { text-align: right; }
+
+/* Line-number column: shrinks to content, right-aligned. Same
+   specificity pattern as col-count to override the global td rule. */
+.col-line   { width: 1%; white-space: nowrap; }
+tbody.file-group td.col-line { text-align: right; }
+thead tr th.col-line { text-align: right; }
+
+/* Message column: allow long assertion strings to break anywhere so
+   they do not widen the table. */
+.col-message { word-break: break-all; }
+
+/* Monospace font for test case identifiers. overflow-wrap handles
+   identifiers that are longer than the available column width. */
+code { font-family: monospace; font-size: 1.2em; overflow-wrap: break-word; }
+
+details summary { cursor: pointer; }
+
+</style>
+</head>
+<body>
+<table class="summary">
+  <thead><tr><th colspan="4">Example Project</th></tr></thead>
+  <tbody>
+    <tr>
+      <td>Total</td><td>0</td>
+      <td rowspan="4" class="chart-cell"></td>
+      <td rowspan="4" class="pct-cell">
+        <div class="pct-label">Passing</div>
+        <div class="pct-value">—</div>
+      </td>
+    </tr>
+    <tr><td>Passed</td><td>0</td></tr>
+    <tr><td>Failed</td><td>0</td></tr>
+    <tr><td>Ignored</td><td>0</td></tr>
+    <tr><td colspan="4" class="datetime-row">December 22, 2026 09:03:08 UTC</td></tr>
+  </tbody>
+</table>
+</body>
+</html>

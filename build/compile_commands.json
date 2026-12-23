@@ -1,0 +1,14 @@
+[
+{
+  "directory": "C:/Users/kuleshov/Desktop/My/Code/Grep-lite/build/lib",
+  "command": "C:\\MinGW\\bin\\c++.exe  @CMakeFiles\\lib.dir\\includes_CXX.rsp -g -Wall -Wextra -o CMakeFiles\\lib.dir\\searcher.cpp.obj -c C:\\Users\\kuleshov\\Desktop\\My\\Code\\Grep-lite\\lib\\searcher.cpp",
+  "file": "C:/Users/kuleshov/Desktop/My/Code/Grep-lite/lib/searcher.cpp",
+  "output": "lib/CMakeFiles/lib.dir/searcher.cpp.obj"
+},
+{
+  "directory": "C:/Users/kuleshov/Desktop/My/Code/Grep-lite/build/app",
+  "command": "C:\\MinGW\\bin\\c++.exe  @CMakeFiles\\greplite.dir\\includes_CXX.rsp -g -o CMakeFiles\\greplite.dir\\main.cpp.obj -c C:\\Users\\kuleshov\\Desktop\\My\\Code\\Grep-lite\\app\\main.cpp",
+  "file": "C:/Users/kuleshov/Desktop/My/Code/Grep-lite/app/main.cpp",
+  "output": "app/CMakeFiles/greplite.dir/main.cpp.obj"
+}
+]

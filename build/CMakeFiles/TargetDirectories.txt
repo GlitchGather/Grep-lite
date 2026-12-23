@@ -1,0 +1,8 @@
+C:/Users/kuleshov/Desktop/My/Code/Grep-lite/build/CMakeFiles/edit_cache.dir
+C:/Users/kuleshov/Desktop/My/Code/Grep-lite/build/CMakeFiles/rebuild_cache.dir
+C:/Users/kuleshov/Desktop/My/Code/Grep-lite/build/lib/CMakeFiles/lib.dir
+C:/Users/kuleshov/Desktop/My/Code/Grep-lite/build/lib/CMakeFiles/edit_cache.dir
+C:/Users/kuleshov/Desktop/My/Code/Grep-lite/build/lib/CMakeFiles/rebuild_cache.dir
+C:/Users/kuleshov/Desktop/My/Code/Grep-lite/build/app/CMakeFiles/greplite.dir
+C:/Users/kuleshov/Desktop/My/Code/Grep-lite/build/app/CMakeFiles/edit_cache.dir
+C:/Users/kuleshov/Desktop/My/Code/Grep-lite/build/app/CMakeFiles/rebuild_cache.dir

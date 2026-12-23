@@ -1,0 +1,9 @@
+{
+	"InstallScripts" : 
+	[
+		"C:/Users/kuleshov/Desktop/My/Code/Grep-lite/build/cmake_install.cmake",
+		"C:/Users/kuleshov/Desktop/My/Code/Grep-lite/build/lib/cmake_install.cmake",
+		"C:/Users/kuleshov/Desktop/My/Code/Grep-lite/build/app/cmake_install.cmake"
+	],
+	"Parallel" : false
+}

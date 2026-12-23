@@ -1,0 +1,3 @@
+C:\cmake-4.4.4-windows-x86_64\bin\cmake.exe -E rm -f CMakeFiles\greplite.dir/objects.a
+C:\MinGW\bin\ar.exe qc CMakeFiles\greplite.dir/objects.a @CMakeFiles\greplite.dir\objects1.rsp
+C:\MinGW\bin\c++.exe -g -Wl,--whole-archive CMakeFiles\greplite.dir/objects.a -Wl,--no-whole-archive -o greplite.exe -Wl,--out-implib,libgreplite.dll.a -Wl,--major-image-version,0,--minor-image-version,0 @CMakeFiles\greplite.dir\linkLibs.rsp

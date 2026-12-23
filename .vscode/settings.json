@@ -1,0 +1,13 @@
+{
+  "ceedlingExplorer.shellPath": "C:\\Windows\\System32\\cmd.exe",
+  "ceedlingExplorer.prettyTestLabel": true,
+  "ceedlingExplorer.prettyTestFileLabel": true,
+  "ceedlingExplorer.ansiEscapeSequencesRemoved": true,
+  "ceedlingExplorer.projects": [
+    {
+      "path": ".",
+      "name": "Grep-lite",
+      "debugLaunchConfig": "null"
+    }
+  ]
+}
